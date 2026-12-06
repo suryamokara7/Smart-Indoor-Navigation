@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Indoor Navigation</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1>Smart Indoor Navigation System</h1>
+
+    <p>Welcome! Find your destination easily.</p>
+
+    <h2>Where do you want to go?</h2>
+
+    <input
+        type="text"
+        id="destination"
+        placeholder="Enter destination..."
+        list="places"
+    >
+
+    <datalist id="places">
+        <option value="Main Entrance">
+        <option value="Building B1">
+        <option value="Building B2">
+        <option value="Canteen">
+    </datalist>
+
+    <button onclick="searchDestination()">Search</button>
+
+    <p id="result"></p>
+    <p id="route"></p>
+    <h2>Campus Map</h2>
+
+<object id="campusMap"
+        data="{{ url_for('static', filename='campus_map.svg') }}"
+        type="image/svg+xml"
+        width="600"
+        height="750">
+</object>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
